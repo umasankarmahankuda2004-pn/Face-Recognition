@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition App</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #adcb05;
+            color: #333333; /* Default font color */
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: url('https://image.pollinations.ai/prompt/abstract%20tech%20background'); /* Placeholder image URL */
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        h1, h2 {
+            color: #0066cc; /* Blue for headings */
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* New container for forms */
+        .form-container {
+            display: flex;
+            flex-wrap: wrap; /* Allows forms to wrap to the next line on smaller screens */
+            justify-content: center; /* Centers the forms */
+            gap: 20px; /* Space between forms */
+            width: 90%; /* Adjust as needed */
+            max-width: 1200px; /* Max width for the container */
+            margin-bottom: 20px;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 100%; /* Default to full width within its flex item */
+            max-width: 350px; /* Max width for each form */
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; /* Allows forms to grow and fill space */
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2f4f4f; /* Dark Slate Gray for labels */
+        }
+
+        input[type="text"],
+        input[type="submit"] {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        input[type="submit"] {
+            background-color: #4fe808;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0045b3;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+            width: 80%;
+            max-width: 400px;
+        }
+
+        li {
+            background-color: #e9ecef;
+            color: #383d41;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            border-left: 5px solid #28a745;
+        }
+
+        li strong {
+            font-weight: bold;
+            color: #1e7e34;
+        }
+
+        /* Message categories */
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left-color: #dc3545;
+        }
+
+        .warning {
+            background-color: #fff3cd;
+            color: #85640a;
+            border-left-color: #ffc107;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border-left-color: #28a745;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .form-container {
+                flex-direction: column; /* Stack forms vertically on smaller screens */
+                align-items: center;
+            }
+            form {
+                max-width: 400px; /* Revert to a single column max-width */
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Face Recognition App</h1>
+
+    <div class="form-container">
+        <div>
+            <h2>Register User</h2>
+            <form action="/register" method="post">
+                <label for="user_id">User ID:</label>
+                <input type="text" id="user_id" name="user_id" placeholder="Enter User ID" required><br>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter Name" required><br>
+                <input type="submit" value="Register">
+            </form>
+        </div>
+
+        <div>
+            <h2>Train Model</h2>
+            <form action="/train" method="post">
+                <input type="submit" value="Train Face Recognition Model">
+            </form>
+        </div>
+
+        <div>
+            <h2>Recognize Face</h2>
+            <form action="/recognize" method="post">
+                <input type="submit" value="Start Recognition">
+            </form>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul>
+            {% for category, message in messages %}
+                <li{% if category %} class="{{ category }}"{% endif %}><strong>{{ category.title() }}:</strong> {{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+</body>
+</html>

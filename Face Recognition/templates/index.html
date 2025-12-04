@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition Web App</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-green': '#4fe808',
+                        'dark-bg': '#121212',
+                        'dark-card': 'rgba(30, 30, 30, 0.9)',
+                        'dark-input-bg': '#2a2a2a',
+                        'light-text': '#f0f0f0',
+                        'dark-border': '#444',
+                        'darker-bg': '#222',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts for Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-inter bg-dark-bg text-light-text p-8 text-center bg-cover bg-center bg-no-repeat bg-fixed"
+      style="background-image: url('https://image.pollinations.ai/prompt/abstract%20tech%20background%20lines%20neural%20network');">
+    <h1 class="text-primary-green mb-8 text-4xl font-bold">Face Recognition Web App</h1>
+
+    <div class="flex flex-wrap justify-center gap-5 mx-auto my-5 max-w-5xl">
+        <!-- Register New User Form -->
+        <form action="/register" method="post"
+              class="p-6 bg-dark-card rounded-xl shadow-lg shadow-primary-green/30 transition-all duration-300 ease-in-out flex-1 min-w-[300px] max-w-md hover:shadow-xl hover:shadow-primary-green/50 hover:-translate-y-1">
+            <h3 class="text-2xl font-semibold mb-4 text-primary-green">Register New User</h3>
+            <input type="text" name="user_id" placeholder="User ID (numbers only)" required
+                   class="p-3 my-3 rounded-lg border border-dark-border w-full text-lg bg-dark-input-bg text-light-text focus:outline-none focus:ring-2 focus:ring-primary-green">
+            <input type="text" name="name" placeholder="User Name" required
+                   class="p-3 my-3 rounded-lg border border-dark-border w-full text-lg bg-dark-input-bg text-light-text focus:outline-none focus:ring-2 focus:ring-primary-green">
+            <input type="submit" value="Register & Capture Faces"
+                   class="mt-8 p-3 bg-primary-green text-black font-bold rounded-lg cursor-pointer transition-all duration-300 ease-in-out border-none shadow-md hover:bg-primary-green/80 hover:-translate-y-0.5 w-full text-lg">
+        </form>
+
+        <!-- Train Model Form -->
+        <form action="/train" method="post"
+              class="p-6 bg-dark-card rounded-xl shadow-lg shadow-primary-green/30 transition-all duration-300 ease-in-out flex-1 min-w-[300px] max-w-md hover:shadow-xl hover:shadow-primary-green/50 hover:-translate-y-1">
+            <h3 class="text-2xl font-semibold mb-4 text-primary-green">Train Model</h3>
+            <input type="submit" value="Train"
+                   class="mt-20 p-3 bg-primary-green text-black font-bold rounded-lg cursor-pointer transition-all duration-300 ease-in-out border-none shadow-md hover:bg-primary-green/80 hover:-translate-y-0.5 w-full text-lg">
+        </form>
+    </div>
+
+    {% if users %}
+    <h3 class="text-3xl font-semibold mt-10 mb-6 text-primary-green">Registered Users</h3>
+    <table class="mx-auto w-11/12 max-w-xl border-collapse bg-dark-card rounded-xl overflow-hidden shadow-lg shadow-primary-green/30">
+        <thead>
+            <tr>
+                <th class="border border-gray-700 p-4 text-left bg-darker-bg text-primary-green text-xl">User ID</th>
+                <th class="border border-gray-700 p-4 text-left bg-darker-bg text-primary-green text-xl">Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user_id, name in users.items() %}
+            <tr>
+                <td class="border border-gray-700 p-4 text-left text-lg">{{ user_id }}</td>
+                <td class="border border-gray-700 p-4 text-left text-lg">{{ name }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <div class="mt-16 p-6 bg-dark-card rounded-xl shadow-2xl shadow-primary-green/40 inline-block w-11/12 max-w-3xl">
+        <h3 class="text-3xl font-semibold mb-6 text-primary-green">Live Face Recognition</h3>
+        <img class="stream border-4 border-primary-green rounded-xl shadow-2xl shadow-primary-green/60 w-full max-w-2xl h-auto block mx-auto"
+             src="{{ url_for('recognize_stream') }}" alt="Live Face Recognition Stream"
+             onerror="this.onerror=null; this.src='https://placehold.co/720x560/333333/FFFFFF?text=Stream+Not+Available';">
+    </div>
+</body>
+</html>
